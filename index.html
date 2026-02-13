@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special for Firgie</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&display=swap');
+
+        body {
+            background: #fff5f8;
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            color: #555;
+        }
+
+        #card {
+            background: white;
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 117, 143, 0.2);
+            text-align: center;
+            width: 85%;
+            max-width: 400px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .foto {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #ff758f;
+            margin-bottom: 20px;
+        }
+
+        .hidden { display: none; }
+
+        button {
+            background: #ff758f;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 15px;
+        }
+
+        button:hover { background: #ff4d6d; transform: translateY(-2px); }
+
+        /* Game Grid */
+        .grid-game {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .box {
+            height: 80px;
+            background: #ffccd5;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .box:hover { background: #ffb3c1; }
+
+        /* Slider */
+        input[type=range] {
+            width: 100%;
+            margin: 20px 0;
+            accent-color: #ff4d6d;
+        }
+
+        /* Bunga Berterbangan */
+        .bunga {
+            position: fixed;
+            top: -50px;
+            font-size: 25px;
+            z-index: 5;
+            animation: jatuh linear forwards;
+        }
+
+        @keyframes jatuh {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        #no-btn { position: absolute; }
+    </style>
+</head>
+<body>
+
+<div id="card">
+    <div id="s1">
+        <img src="https://ibb.co.com/mrcRFFrT" class="foto">
+        <h2>Hai Firgie! ✨</h2>
+        <p>Bosan ya? Main tebak-tebakan bentar yuk, kalau menang aku kasih tau sesuatu.</p>
+        <button onclick="pindah(2)">Boleh, ayo!</button>
+    </div>
+
+    <div id="s2" class="hidden">
+        <h3>Cari Hati Aku! ❤️</h3>
+        <p>Coba klik salah satu kotak di bawah, di mana ya hatiku sembunyi?</p>
+        <div class="grid-game">
+            <div class="box" onclick="cekGame(this)">?</div>
+            <div class="box" onclick="cekGame(this)">?</div>
+            <div class="box" onclick="cekGame(this)">?</div>
+            <div class="box" onclick="cekGame(this)">?</div>
+            <div class="box" onclick="cekGame(this)">?</div>
+            <div class="box" onclick="cekGame(this)">?</div>
+        </div>
+        <p id="hint">Zonk! Coba lagi ya wkwk</p>
+    </div>
+
+    <div id="s3" class="hidden">
+        <h3>Nah, dapet!</h3>
+        <p>Sama kayak hati aku yang udah kamu dapet. Jadi... mau gak kalo kita barengan terus? 😋</p>
+        <div style="height: 100px; position: relative;">
+            <button onclick="pindah(4)">Mau Banget!</button>
+            <button id="no-btn" onmouseover="kabur()">Gak Dulu</button>
+        </div>
+    </div>
+
+    <div id="s4" class="hidden">
+        <h3>Seberapa sayang aku ke kamu?</h3>
+        <p>Coba geser sampe mentok ke 1000%</p>
+        <input type="range" min="0" max="1000" value="0" id="slider" oninput="updateSlider(this.value)">
+        <h1 id="persenan">0%</h1>
+        <div id="final" class="hidden">
+            <p>Tuh kan, sayangnya overload! <br> Makasih ya udah hadir di hidup aku, Firgie. ❤️</p>
+            <button onclick="hujanBunga(50)">Hujani Firgie Bunga!</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let percobaan = 0;
+
+    function pindah(n) {
+        document.querySelectorAll('#card > div').forEach(d => d.classList.add('hidden'));
+        document.getElementById('s' + n).classList.remove('hidden');
+    }
+
+    // Logic Game Tebak Kotak
+    function cekGame(el) {
+        percobaan++;
+        if (percobaan < 3) {
+            el.innerHTML = '❌';
+            document.getElementById('hint').style.display = 'block';
+            el.style.pointerEvents = 'none';
+            el.style.background = '#eee';
+        } else {
+            el.innerHTML = '❤️';
+            el.style.background = '#ff4d6d';
+            setTimeout(() => {
+                alert("Ciyee ketemu! Lanjut ya...");
+                pindah(3);
+            }, 500);
+        }
+    }
+
+    // Tombol kabur
+    function kabur() {
+        const btn = document.getElementById('no-btn');
+        btn.style.left = Math.random() * 200 + 'px';
+        btn.style.top = Math.random() * 80 + 'px';
+    }
+
+    // Slider
+    function updateSlider(v) {
+        document.getElementById('persenan').innerText = v + '%';
+        if(v > 100) hujanBunga(1);
+        if(v == 1000) {
+            document.getElementById('final').classList.remove('hidden');
+            hujanBunga(60);
+        }
+    }
+
+    // Animasi Bunga
+    function hujanBunga(jml) {
+        const list = ['🌸', '🌹', '🌺', '💖', '✨'];
+        for(let i=0; i<jml; i++) {
+            let b = document.createElement('div');
+            b.className = 'bunga';
+            b.innerText = list[Math.floor(Math.random() * list.length)];
+            b.style.left = Math.random() * 100 + 'vw';
+            b.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.body.appendChild(b);
+            setTimeout(() => b.remove(), 4000);
+        }
+    }
+</script>
+
+</body>
+</html>
